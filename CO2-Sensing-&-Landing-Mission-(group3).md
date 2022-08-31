@@ -12,7 +12,7 @@
 ## 1.3 Operation Overview (Sketch)
 After communication is established, HK data is acquired, and CO2 data is sensed and downlinked. The CO2 data is compared with the value of the CO2 sensor at the ground station, and changes in the CO2 data at the satellite side are confirmed.
 The landing is performed by parachute in anticipation of the end of the operation. After landing, the landing site is announced by LED and buzzer.
-
+![a]("C:\Users\daisu\OneDrive - 日本大学\画像\画像1あああ.png")
 ## 1.4 Success Criteria
 ## 1.5 System Configuration (system diagram)
 ## 1.6 Components (additional mission sensor)
