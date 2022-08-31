@@ -12,19 +12,24 @@
 ## 1.3 Operation Overview (Sketch)
 After communication is established, HK data is acquired, and CO2 data is sensed and downlinked. The CO2 data is compared with the value of the CO2 sensor at the ground station, and changes in the CO2 data at the satellite side are confirmed.
 The landing is performed by parachute in anticipation of the end of the operation. After landing, the landing site is announced by LED and buzzer.
+
 ![sketch](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/sketch.png)
 
 ## 1.4 Success Criteria
+
 ![criteria](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/Criteria.png)
 
 ## 1.5 System Configuration (system diagram)
 * Satellite side: A CO2 sensor, a buzzer sensor, and LEDs are mounted on the user board, and the LEDs are installed on the outer surface of each structure with wire jumpers.
 * Ground station side: Consists of mbed and CO2 sensor.
+
 ![diagram](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/Diagram.png)
 
 ## 1.6 Components (additional mission sensor)
 The features, model numbers and prices of the additional components are as follows.
+
 ![component](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/Component.png)
+
 ![cost](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/cost.png)
 
 
