@@ -1,8 +1,8 @@
 # 1.Mission Description
 ## 1.1 Mission Background
-* The major threat from increased CO2 is the greenhouse effect. As a greenhouse gas, excessive CO2 creates a cover that traps the sun's heat energy in the atmospheric bubble, warming the planet and the oceans.
-* One way to measure the CO2 in Space is including air quality sensor to Satellite .   
-* The main objective of the mission is to Monitor the carbon dioxide in the space through satellite to understand climate change at different time, altitudes and compare the carbon dioxide content with ground station. 
+ The major threat from increased CO2 is the greenhouse effect. As a greenhouse gas, excessive CO2 creates a cover that traps the sun's heat energy in the atmospheric bubble, warming the planet and the oceans.
+ One way to measure the CO2 in Space is including air quality sensor to Satellite .   
+ The main objective of the mission is to Monitor the carbon dioxide in the space through satellite to understand climate change at different time, altitudes and compare the carbon dioxide content with ground station. 
 
 ## 1.2 Mission Goals
 * [MG1] Establish successful measurement of CO2 concentration at specified altitude
