@@ -36,7 +36,7 @@ The features, model numbers and prices of the additional components are as follo
 # 2. Unit Operation Check
 ## 2.1 Operation Check of CO2 Sensor
 ### 2.1.1 System Configuration
-![configuration co2 Sensor](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration co2 Sensor.png)
+![configuration_co2_Sensor](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration_co2_Sensor.png)
 
 ### 2.1.2 Verification Items (achievement goals)
 CO2 data can be obtained with mbed.
@@ -47,11 +47,13 @@ CO2 sensor, mbed and USB cable
 ### 2.1.4 Sample Program
 #### Initialization
 Pin Definition
+
 `MH_Z19 Sen(p5);`
 `Serial CO2(p9,p10);`
 
 #### Data Sensing
 Execute cmd'a' to get CO2 data
+
 `        if(rcmd=='a'){
         // get CO2 data
             //gs.printf("Command a received\r\n ");
@@ -78,7 +80,7 @@ Execute cmd'a' to get CO2 data
 ### 2.1.5 Check Result
 Send cmd 'a' to mbed to get CO2 data.
 
-![result of co2 check](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/co2Check.png)
+![result_of_co2_check](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/co2_Check.png)
 
 ## 2.2 Operation Check of Parachute
 ### 2.2.1 How to Use Parachute
@@ -96,11 +98,11 @@ The folded parachute is released above the air and allowed to free-fall, causing
 
 ### 2.2.4 How to Make a parachute
 
-![how to make parachute](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/how to make parachute.png)
+![how_to_make_parachute](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/how_to_make_parachute.png)
 
 ### 2.2.5 Operation check
 
-**![Confirmation of deployment (video)](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/Confirmation of deployment (video).png)**
+**![confirmation_of_deployment(video)](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/Confirmation_of_deployment(video).png)**
 
 # 3. Integrated Operation Check & Mission Implementation
 ## 3.1 Sequence of Mission Implementation
@@ -119,13 +121,13 @@ The mission implementation sequence is as per the following verification procedu
 ## 3.2 CO2 data sensing
 ### 3.2.1 System Configuration
 * Overall system configuration on the satellite and ground side.
-![sat and GS configuration](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/sat and GS configuration.png)
+![sat_and_gs_configuration](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/sat_and_GS_configuration.png)
 
 * On the satellite side, CO2 sensor and XBee.
-![configuration sat](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration sat.png)
+![configuration_sat](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration_sat.png)
 
 * The ground station consists of XBee for satellite communication, mbed for CO2 sensing, and a CO2 sensor.
-![configuration gs](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration gs.png)
+![configuration_gs](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/configuration_gs.png)
 
 ### 3.2.2 Verification items (achievement goals)
 * Confirms data acquisition command
@@ -138,6 +140,7 @@ The mission implementation sequence is as per the following verification procedu
 Obtains HK data every 1 s and executes commands by means of interrupt flags. Switch to power-saving mode by triggering voltage and temperature.
 
 * Confirmation of wireless communication establishment with cmd 'a’
+
 `        //Contents of command
         if (cmdflag == 1) {
             if (rcmd == 'a') {
@@ -148,8 +151,10 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
                     condition = 1;
                     wait_ms(1000);
                 }`
+
 * Confirmation of HK acquisition by cmd 'b'~'d'.
     * cmd 'b': Get voltage 10 times and save to satellite SD card and downlink
+
 `else if (rcmd == 'b') {
                 sat.printf("rcmd=%c,cmdflag=%d\r\n",rcmd,cmdflag);
                 com.printf("Hepta-Sat Uplink Ok\r\n");
@@ -174,6 +179,7 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
                 fclose(fp);  `
 
     * cmd 'c': Get acceleration 10 times
+
 `else if (rcmd == 'c') {        
                 //Please insert your answer
                 sat.printf("Command Get %d\r\n",rcmd);
@@ -190,6 +196,7 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
                 }`
 
     * cmd 'd': Get angular velocity 10 times
+
 `else if (rcmd == 'd') {
                 sat.printf("Command Get %d\r\n",rcmd);
                 com.printf("HEPTA Uplink OK\r\n");
@@ -205,6 +212,7 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
                 }`
 
 * cmd ‘e’：Sensing and downlinking CO2 data (not achieved)
+
 `else if (rcmd == 'e') {
                 sat.printf("Command Get %d\r\n",rcmd);
                 com.printf("HEPTA Uplink OK\r\n");
@@ -222,8 +230,9 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
             }`
 
 #### Ground Station Code
-**Code name：CLTP_GS_node_MH-Z19.cpp（Same code as the unit operation check code）**
+> Code name：CLTP_GS_node_MH-Z19.cpp（Same code as the unit operation check code）**
 * Send cmd 'a' to get CO2.
+
 `        if(rcmd=='a'){
         // get CO2 data
             //gs.printf("Command a received\r\n ");
@@ -250,7 +259,7 @@ Obtains HK data every 1 s and executes commands by means of interrupt flags. Swi
 Left: Xbee at ground station (communication with satellite)
 Right: mbed for sensing and CO2 sensor on the ground station side
 
-![result of sat and GS](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/result of sat and GS.png)
+![result_of_sat_and_GS](https://github.com/HEPTA-SatProject/CLTP11/blob/047343cca93ef81dc2bd53bc1818e7e6edaface2/result_of_sat_and_GS.png)
 
 ## 3.3 Parachute deployment/fall detection
 ### 3.3.1 System Configuration
